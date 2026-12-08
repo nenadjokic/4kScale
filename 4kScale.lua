@@ -1016,8 +1016,9 @@ function FourKScale_OnAddonCompartmentClick(_, button)
     end
 end
 
-function FourKScale_OnAddonCompartmentEnter(self)
-    GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+-- The compartment passes the addon's name first, then the menu entry's button
+function FourKScale_OnAddonCompartmentEnter(_, menuButton)
+    GameTooltip:SetOwner(menuButton, "ANCHOR_LEFT")
     GameTooltip:AddLine("|cFF00CCFF4k|cFFFFFFFFScale|r")
     GameTooltip:AddLine("|cFF888888Left:|r Settings  |cFF888888Right:|r Recommended scale", 1, 1, 1)
     GameTooltip:Show()
